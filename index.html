@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Roadmap & Project Progress</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-blue: #38bdf8;
+            --accent-green: #34d399;
+            --accent-purple: #c084fc;
+            --accent-orange: #fb923c;
+            --border-color: #334155;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .roadmap-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: #475569;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+        }
+
+        .date-badge {
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--accent-blue);
+            white-space: nowrap;
+        }
+
+        /* Distinct colors per project type */
+        .card:nth-child(2) .date-badge { background-color: rgba(192, 132, 252, 0.1); color: var(--accent-purple); }
+        .card:nth-child(3) .date-badge { background-color: rgba(52, 211, 153, 0.1); color: var(--accent-green); }
+        .card:nth-child(4) .date-badge { background-color: rgba(251, 146, 60, 0.1); color: var(--accent-orange); }
+
+        /* Progress Bar Styling */
+        .overall-progress {
+            margin-bottom: 25px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .progress-bar-bg {
+            background-color: #0f172a;
+            border-radius: 8px;
+            height: 10px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 8px;
+            background: linear-gradient(to right, var(--accent-blue), #60a5fa);
+            width: var(--progress, 0%);
+            transition: width 0.5s ease-in-out;
+        }
+
+        .card:nth-child(2) .progress-bar-fill { background: linear-gradient(to right, var(--accent-purple), #e879f9); }
+        .card:nth-child(3) .progress-bar-fill { background: linear-gradient(to right, var(--accent-green), #34d399); }
+        .card:nth-child(4) .progress-bar-fill { background: linear-gradient(to right, var(--accent-orange), #fba85c); }
+
+        /* Task List */
+        .task-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .task-item {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .task-item::before {
+            content: "•";
+            color: var(--text-muted);
+            font-weight: bold;
+            display: inline-block; 
+            width: 1em;
+            margin-left: -1em;
+        }
+        
+        .task-list-bullet {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .sub-task-list {
+            list-style: none;
+            padding-left: 20px;
+            margin: 5px 0;
+        }
+
+        .sub-task-item {
+            padding: 4px 0;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+        }
+
+        .sub-task-item::before {
+            content: "—";
+            color: #475569;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Marketing Roadmap</h1>
+            <p>Upcoming Project Milestones & Live Tracking</p>
+        </header>
+
+        <div class="roadmap-grid">
+
+            <!-- CARD 1: PSG Tournament -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">PSG Tournament</h2>
+                    </div>
+                    <span class="date-badge">Starts: Aug 01</span>
+                </div>
+                
+                <!-- EDIT PROGRESS HERE: Update the percentage text and the style="--progress: XX%" -->
+                <div class="overall-progress">
+                    <div class="progress-label">
+                        <span>Project Completion</span>
+                        <span>65%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="--progress: 65%;"></div>
+                    </div>
+                </div>
+
+                <ul class="task-list-bullet">
+                    <li class="task-item">1. Create the plan concept</li>
+                    <li class="task-item">2. Create the tournament prizes</li>
+                    <li class="task-item">3. Create the rewards flow</li>
+                    <li class="task-item">4. Testing the rewards flow</li>
+                    <li class="task-item">
+                        5. Marketing Materials Preparation
+                        <ul class="sub-task-list">
+                            <li class="sub-task-item">Home banner</li>
+                            <li class="sub-task-item">Promo banner</li>
+                            <li class="sub-task-item">Posting banner</li>
+                            <li class="sub-task-item">Ads banner</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- CARD 2: Rewards Long Term Mission -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Rewards Long Term Mission</h2>
+                    </div>
+                    <span class="date-badge">Starts: Sept 01</span>
+                </div>
+                
+                <!-- EDIT PROGRESS HERE: Update the percentage text and the style="--progress: XX%" -->
+                <div class="overall-progress">
+                    <div class="progress-label">
+                        <span>Project Completion</span>
+                        <span>30%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="--progress: 30%;"></div>
+                    </div>
+                </div>
+
+                <ul class="task-list-bullet">
+                    <li class="task-item">1. Create the mission concept</li>
+                    <li class="task-item">2. Apply to the rewards flow</li>
+                    <li class="task-item">3. Testing the whole rewards flow</li>
+                    <li class="task-item">
+                        4. Marketing Materials Preparation
+                        <ul class="sub-task-list">
+                            <li class="sub-task-item">Home banner</li>
+                            <li class="sub-task-item">Promo banner</li>
+                            <li class="sub-task-item">Posting banner</li>
+                            <li class="sub-task-item">Ads banner</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- CARD 3: Shop Category -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Shop Category</h2>
+                    </div>
+                    <span class="date-badge">Starts: Sept 01</span>
+                </div>
+                
+                <!-- EDIT PROGRESS HERE: Update the percentage text and the style="--progress: XX%" -->
+                <div class="overall-progress">
+                    <div class="progress-label">
+                        <span>Project Completion</span>
+                        <span>15%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="--progress: 15%;"></div>
+                    </div>
+                </div>
+
+                <ul class="task-list-bullet">
+                    <li class="task-item">1. Create the shop points calculations and items</li>
+                    <li class="task-item">2. Create the flow</li>
+                    <li class="task-item">3. Test the flow</li>
+                </ul>
+            </div>
+
+            <!-- CARD 4: Fishing Tournament -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Fishing Tournament</h2>
+                    </div>
+                    <span class="date-badge">Starts: September</span>
+                </div>
+                
+                <!-- EDIT PROGRESS HERE: Update the percentage text and the style="--progress: XX%" -->
+                <div class="overall-progress">
+                    <div class="progress-label">
+                        <span>Project Completion</span>
+                        <span>0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="--progress: 0%;"></div>
+                    </div>
+                </div>
+
+                <ul class="task-list-bullet">
+                    <li class="task-item">1. Plan the fishing concept and prizes</li>
+                    <li class="task-item">2. Fix the in game deposit issue</li>
+                    <li class="task-item">3. Game segregation settings for Fishing in Fastrack</li>
+                    <li class="task-item">4. Apply the tournament flow in Rewards</li>
+                    <li class="task-item">5. Test the whole flow</li>
+                    <li class="task-item">
+                        6. Marketing Materials Preparation
+                        <ul class="sub-task-list">
+                            <li class="sub-task-item">Home banner</li>
+                            <li class="sub-task-item">Promo banner</li>
+                            <li class="sub-task-item">Posting banner</li>
+                            <li class="sub-task-item">Ads banner</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
